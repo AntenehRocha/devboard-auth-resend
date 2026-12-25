@@ -16,6 +16,10 @@ export const auth = betterAuth({
         google: {
             clientId: process.env.GOOGLE_CLIENT_ID,
             clientSecret: process.env.GOOGLE_CLIENT_SECRET
+        },
+        github: {
+            clientId: process.env.GITHUB_CLIENT_ID,
+            clientSecret: process.env.GITHUB_CLIENT_SECRET,
         }
     },
 
@@ -41,6 +45,12 @@ export const auth = betterAuth({
 
     emailAndPassword: {
         enabled: true,
-        requireEmailVerification: true
+        requireEmailVerification: true,
+
+        sendResetPassword: async ({user, url}) => {
+            enviarCorreo(user.email, "Recupera tu contraseña de DevBoard", `<h1>Restablecer contraseña de DevBoard</h1>
+             <p>Por favor, continue para restablecer su contraseña</p>
+             <a href="${url}">Restablecer contraseña</a>`);
+}
     }
 })
