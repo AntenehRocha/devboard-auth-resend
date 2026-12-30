@@ -10,7 +10,7 @@ const pool = new Pool({
 export const auth = betterAuth({
     database: pool,
 
-    trustedOrigins: ["http://localhost:4200"],
+    trustedOrigins: ["https://devboard.antenehrocha.xyz"],
 
     socialProviders: {
         google: {
